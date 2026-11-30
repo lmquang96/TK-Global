@@ -28,7 +28,7 @@ class TikTokShopScan extends Command
     public function handle(ScanTikTokShopService $scanTikTokShopService)
     {
         $startDate = $this->argument('start_date');
-        $endDate = $this->argument('end_date');
+        $endDate = $this->argument('end_date') ?? $startDate;
 
         $startDate = Carbon::createFromFormat('Ymd H:i:s', $startDate.' 00:00:00');
         $endDate = Carbon::createFromFormat('Ymd H:i:s', $endDate.' 23:59:59');
