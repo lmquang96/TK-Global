@@ -22,9 +22,9 @@ class ScanTikTokShopService
   public function scan(int $timeGe, int $timeLt, int $pageSize = 100, ?string $pageToken = null)
   {
     $path = '/affiliate_creator/202410/orders/search';
-    $appKey    = '6locfdh94v0q2';
-    $appSecret = '21e11117be3a4f566285388741ffd2e11c2dcaf3';
-    $accessToken = $this->getAccessToken();;
+    $appKey    = '6m38gtndme7eg';
+    $appSecret = '1c75e05f88369773b5bff8af8d3e9960a00a95b5';
+    $accessToken = $this->getAccessToken();
 
     $body = [
       'create_time_ge'   => $timeGe,
@@ -59,6 +59,8 @@ class ScanTikTokShopService
 
     $result = $response->json();
 
+    dd($result);
+
     $orders = data_get($result, 'data.orders');
 
     if (!$orders) {
@@ -67,6 +69,14 @@ class ScanTikTokShopService
 
     $insertData = [];
     $cidinfo = [];
+
+    foreach ($orders as $key => $order) {
+      if ($order['id'] == '587355171260696349') {
+        dd($order);
+      }
+    }
+
+    dd('empty');
 
     foreach ($orders as $key => $order) {
       if ($order['status'] == 'REFUNDED') {
@@ -109,7 +119,7 @@ class ScanTikTokShopService
         'unit_price' => floatval($price) / ($saleVAT * $foreignVAT),
         'quantity' => $item['quantity'],
         'commission_pub' => floatval($sumcom) * $comRate / (self::VAT_RATE * $foreignVAT),
-        'commission_sys' => floatval($sumcom) * (1 - $comRate) / self::VAT_RATE * $foreignVAT,
+        'commission_sys' => floatval($sumcom) * (1 - $comRate) / (self::VAT_RATE * $foreignVAT),
         'status' => $order['status'] == 'REFUNDED' ? 'Cancelled' : 'Pending',
         'product_code' => $item['id'] . '-' . $item['product_id'],
         'product_name' => $item['product_name'],
