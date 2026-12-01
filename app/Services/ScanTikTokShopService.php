@@ -25,127 +25,143 @@ class ScanTikTokShopService
     $appKey    = '6m38gtndme7eg';
     $appSecret = '1c75e05f88369773b5bff8af8d3e9960a00a95b5';
     $accessToken = $this->getAccessToken();
+    $pageToken = null;
+    $totalItem = 0;
+    $itemScan = 0;
 
     $body = [
       'create_time_ge'   => $timeGe,
       'create_time_lt'   => $timeLt
     ];
 
-    $query = [
-      'app_key'    => $appKey,
-      'timestamp'  => time(),
-      'page_size'  => $pageSize,
-    ];
-
-    if ($pageToken !== null) {
-      $query['page_token'] = $pageToken;
-    }
-
-    $query['sign'] = $this->generateTikTokSign(
-      $appSecret,
-      $path,
-      $query,
-      json_encode($body)
-    )['sign'];
-
-    $response = Http::withHeaders([
-      'content-type'      => 'application/json',
-      'x-tts-access-token' => $accessToken,
-    ])
-      ->post(
-        $this->baseUrl . $path . '?' . http_build_query($query),
-        $body
-      );
-
-    $result = $response->json();
-
-    $orders = data_get($result, 'data.orders');
-
-    if (!$orders) {
-      return true;
-    }
-
-    $insertData = [];
-    $cidinfo = [];
-
-    foreach ($orders as $key => $order) {
-      if ($order['status'] == 'REFUNDED') {
-        continue;
-      }
-      $item = data_get($order, 'skus.0');
-      $price = data_get($item, 'price.amount') ? (int) preg_replace('/[^\d]/u', '', data_get($item, 'price.amount')) : 0;
-      $sumcom = data_get($item, 'estimated_commission.amount') ? (int) preg_replace('/[^\d]/u', '', data_get($item, 'estimated_commission.amount')) : 0;
-      $clickId = data_get($item, 'trace_info.id');
-
-      $click = Click::query()
-        ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
-        ->select('link_histories.*', 'clicks.id as click_id')
-        ->where('clicks.code', $clickId)
-        ->where('link_histories.campaign_id', 75)
-        ->first();
-
-      if (!$click) {
-        continue;
-      }
-
-      $accountType = Profile::where('user_id', $click->user_id)->pluck('account_type')->first();
-
-      $foreignVAT = $this->getForeignVAT($accountType);
-      $saleVAT = $this->getSaleVAT($accountType);
-
-      $comRate = CommissionRate::where('user_id', $click->user_id)
-        ->pluck('rate')->first();
-
-      if (!$comRate) {
-        $comRate = 0.8;
-      }
-
-      $comRate = floatval($comRate);
-
-      $insertData[] = [
-        'code' => sha1(time() + $key),
-        'order_code' => $order['id'],
-        'order_time' => Carbon::createFromTimestamp($order['create_time'])->format('Y-m-d H:i:s'),
-        'unit_price' => floatval($price) / ($saleVAT * $foreignVAT),
-        'quantity' => $item['quantity'],
-        'commission_pub' => floatval($sumcom) * $comRate / (self::VAT_RATE * $foreignVAT),
-        'commission_sys' => floatval($sumcom) * (1 - $comRate) / (self::VAT_RATE * $foreignVAT),
-        'status' => $order['status'] == 'REFUNDED' ? 'Cancelled' : 'Pending',
-        'product_code' => $item['id'] . '-' . $item['product_id'],
-        'product_name' => $item['product_name'],
-        'campaign_id' => $click->campaign_id,
-        'click_id' => $click->click_id,
-        'user_id' => $click->user_id,
-        'updated_at' => now(),
+    do {
+      $query = [
+        'app_key'    => $appKey,
+        'timestamp'  => time(),
+        'page_size'  => $pageSize,
       ];
 
-      $cidinfo[$click->click_id] = $click;
-    }
-
-    $chunks = array_chunk($insertData, 100);
-
-    foreach ($chunks as $key => $chunk) {
-      Conversion::upsert(
-        $chunk,
-        [
-          'campaign_id',
-          'order_code',
-          'product_code',
-        ],
-        [
-          'unit_price',
-          'quantity',
-          'commission_pub',
-          'commission_sys',
-          'status',
-          'updated_at',
-        ]
-      );
-
-      foreach ($chunk as $key => $item) {
-        $this->callUserPostback($item, $cidinfo);
+      if ($pageToken !== null) {
+        $query['page_token'] = $pageToken;
       }
-    }
+
+      $query['sign'] = $this->generateTikTokSign(
+        $appSecret,
+        $path,
+        $query,
+        json_encode($body)
+      )['sign'];
+
+      $response = Http::withHeaders([
+        'content-type'      => 'application/json',
+        'x-tts-access-token' => $accessToken,
+      ])
+        ->post(
+          $this->baseUrl . $path . '?' . http_build_query($query),
+          $body
+        );
+
+      $result = $response->json();
+
+      $pageToken = data_get($result, 'data.next_page_token');
+
+      $totalItem = data_get($result, 'data.total_count');
+
+      $orders = data_get($result, 'data.orders');
+
+      if (!$orders) {
+        return true;
+      }
+
+      $itemScan += 100;
+
+      $insertData = [];
+      $cidinfo = [];
+
+      foreach ($orders as $key => $order) {
+        if ($order['status'] == 'REFUNDED') {
+          continue;
+        }
+
+        $items = data_get($order, 'skus');
+        foreach ($items as $key => $item) {
+          $price = data_get($item, 'price.amount') ? (int) preg_replace('/[^\d]/u', '', data_get($item, 'price.amount')) : 0;
+          $sumcom = data_get($item, 'estimated_standard_commission.amount') ? (int) preg_replace('/[^\d]/u', '', data_get($item, 'estimated_standard_commission.amount')) : 0;
+          $clickId = data_get($item, 'trace_info.id');
+
+          $click = Click::query()
+            ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
+            ->select('link_histories.*', 'clicks.id as click_id')
+            ->where('clicks.code', $clickId)
+            ->where('link_histories.campaign_id', 75)
+            ->first();
+
+          if (!$click) {
+            continue;
+          }
+
+          $accountType = Profile::where('user_id', $click->user_id)->pluck('account_type')->first();
+
+          $foreignVAT = $this->getForeignVAT($accountType);
+          $saleVAT = $this->getSaleVAT($accountType);
+
+          $comRate = CommissionRate::where('user_id', $click->user_id)
+            ->pluck('rate')->first();
+
+          if (!$comRate) {
+            $comRate = 0.8;
+          }
+
+          $comRate = floatval($comRate);
+
+          $insertData[] = [
+            'code' => sha1(time() + $key),
+            'order_code' => $order['id'],
+            'order_time' => Carbon::createFromTimestamp($order['create_time'])->format('Y-m-d H:i:s'),
+            'unit_price' => floatval($price) / ($saleVAT * $foreignVAT),
+            'quantity' => $item['quantity'],
+            'commission_pub' => floatval($sumcom) * $comRate / (self::VAT_RATE * $foreignVAT),
+            'commission_sys' => floatval($sumcom) * (1 - $comRate) / (self::VAT_RATE * $foreignVAT),
+            'status' => $order['status'] == 'REFUNDED' ? 'Cancelled' : 'Pending',
+            'product_code' => $item['id'] . '-' . $item['product_id'],
+            'product_name' => $item['product_name'],
+            'campaign_id' => $click->campaign_id,
+            'click_id' => $click->click_id,
+            'user_id' => $click->user_id,
+            'updated_at' => now(),
+          ];
+
+          // dd($insertData);
+
+          $cidinfo[$click->click_id] = $click;
+        }
+      }
+
+      $chunks = array_chunk($insertData, 100);
+
+      foreach ($chunks as $key => $chunk) {
+        Conversion::upsert(
+          $chunk,
+          [
+            'campaign_id',
+            'order_code',
+            'product_code',
+          ],
+          [
+            'unit_price',
+            'quantity',
+            'commission_pub',
+            'commission_sys',
+            'status',
+            'updated_at',
+          ]
+        );
+
+        foreach ($chunk as $key => $item) {
+          $this->callUserPostback($item, $cidinfo);
+        }
+      }
+    } while (!empty($pageToken) && $itemScan < $totalItem);
   }
 
   private function callUserPostback($item, $cidinfo)
