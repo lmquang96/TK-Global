@@ -59,8 +59,6 @@ class ScanTikTokShopService
 
     $result = $response->json();
 
-    dd($result);
-
     $orders = data_get($result, 'data.orders');
 
     if (!$orders) {
@@ -69,14 +67,6 @@ class ScanTikTokShopService
 
     $insertData = [];
     $cidinfo = [];
-
-    foreach ($orders as $key => $order) {
-      if ($order['id'] == '587355171260696349') {
-        dd($order);
-      }
-    }
-
-    dd('empty');
 
     foreach ($orders as $key => $order) {
       if ($order['status'] == 'REFUNDED') {
