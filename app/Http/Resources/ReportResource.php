@@ -16,6 +16,7 @@ class ReportResource extends JsonResource
     {
         return [
             'conversion_id' => $this->code,
+            'click_id' => $this->click->code,
             'order_code' => $this->order_code,
             'order_time' => $this->order_time,
             'price' => $this->unit_price,

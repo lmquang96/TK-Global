@@ -29,6 +29,7 @@ class ReportController extends Controller
    *     "items": [
    *         {
    *             "conversion_id": "b7e82fcc5d3c868c233b685975f43f2fa85bfcfc",
+   *             "click_id": "174e2fc08290a00947988d3bcd7509053c924030",
    *             "order_code": "1100l2426323454",
    *             "order_time": "2026-06-01 23:42:12",
    *             "price": null,

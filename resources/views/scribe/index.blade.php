@@ -96,14 +96,14 @@
       </ul>
     </div>
 
-    <ul class="toc-footer" id="toc-footer">
-      <li style="padding-bottom: 5px;"><a href="{{ route('scribe.postman') }}">View Postman collection</a></li>
-      <li style="padding-bottom: 5px;"><a href="{{ route('scribe.openapi') }}">View OpenAPI spec</a></li>
-      {{-- <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe ✍</a></li> --}}
-    </ul>
+    {{-- <ul class="toc-footer" id="toc-footer">
+                    <li style="padding-bottom: 5px;"><a href="{{ route("scribe.postman") }}">View Postman collection</a></li>
+                            <li style="padding-bottom: 5px;"><a href="{{ route("scribe.openapi") }}">View OpenAPI spec</a></li>
+                <li><a href="http://github.com/knuckleswtf/scribe">Documentation powered by Scribe ✍</a></li>
+    </ul> --}}
 
     <ul class="toc-footer" id="last-updated">
-      <li>Last updated: July 13, 2026</li>
+      <li>Last updated: December 2, 2026</li>
     </ul>
   </div>
 
@@ -112,7 +112,7 @@
     <div class="content">
       <h1 id="introduction">Introduction</h1>
       <aside>
-        <strong>Base URL</strong>: <code>https://pub.tkglobal.asia/</code>
+        <strong>Base URL</strong>: <code>http://localhost:8000</code>
       </aside>
 
       <h1 id="authenticating-requests">Authenticating requests</h1>
@@ -246,8 +246,8 @@ Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
       </span>
-      <form id="form-POSTapi-v1-token" data-method="POST" data-path="api/v1/token" data-authed="0"
-        data-hasfiles="0" data-isarraybody="0" autocomplete="off"
+      <form id="form-POSTapi-v1-token" data-method="POST" data-path="api/v1/token" data-authed="0" data-hasfiles="0"
+        data-isarraybody="0" autocomplete="off"
         onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-token', this);">
         <h3>
           Request&nbsp;&nbsp;&nbsp;
@@ -423,6 +423,7 @@ response.json()</code></pre>
     &quot;items&quot;: [
         {
             &quot;conversion_id&quot;: &quot;b7e82fcc5d3c868c233b685975f43f2fa85bfcfc&quot;,
+            &quot;click_id&quot;: &quot;174e2fc08290a00947988d3bcd7509053c924030&quot;,
             &quot;order_code&quot;: &quot;1100l2426323454&quot;,
             &quot;order_time&quot;: &quot;2026-06-01 23:42:12&quot;,
             &quot;price&quot;: null,

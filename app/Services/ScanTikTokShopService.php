@@ -63,6 +63,8 @@ class ScanTikTokShopService
 
       $result = $response->json();
 
+      dd($result);
+
       $pageToken = data_get($result, 'data.next_page_token');
 
       $totalItem = data_get($result, 'data.total_count');
