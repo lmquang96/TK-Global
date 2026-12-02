@@ -370,7 +370,7 @@
         success: function(response) {
           let linkTracking = `https://${domain}/t/${response.data}`;
           let linkTrackingLong = `https://${domain}/d?oid=${campaignId}&aid=${affId}` + getSubIdQuery(sub1, sub2,
-            sub3, sub4);
+            sub3, sub4) + `&url=` + encodeURIComponent(originalLink);
           $("#generate-link").prop("disabled", true);
           $("#link-tracking").val(linkTracking);
           $("#link-tracking-long").val(linkTrackingLong);
