@@ -75,11 +75,19 @@
               <div class="col">
                 <div class="p-3 rounded" style="border: 2px solid #696cff; background-color: #e7e7ff;">
                   <h6 class="text-blue">Tạo link thành công</h6>
-                  <label class="form-label text-blue">Link sản phẩm</label>
+                  <label class="form-label text-blue">Link rút gọn</label>
                   <div class="input-group">
                     <input type="text" class="form-control bg-white" id="link-tracking" placeholder=""
                       aria-label="Link Tracking" aria-describedby="button-addon1" value="" readonly>
                     <button class="btn btn-primary" type="button" onclick="handleCopy('#link-tracking')">
+                      <i class='bx bx-copy me-2'></i> Copy
+                    </button>
+                  </div>
+                  <label class="form-label text-blue">Link đầy đủ</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control bg-white" id="link-tracking-long" placeholder=""
+                      aria-label="Link Tracking" aria-describedby="button-addon1" value="" readonly>
+                    <button class="btn btn-primary" type="button" onclick="handleCopy('#link-tracking-long')">
                       <i class='bx bx-copy me-2'></i> Copy
                     </button>
                   </div>
@@ -344,6 +352,7 @@
       let sub2 = $('#sub2').val();
       let sub3 = $('#sub3').val();
       let sub4 = $('#sub4').val();
+      let affId = '{{ Auth::user()->profile->affiliate_id }}';
 
       $.ajax({
         type: "post",
@@ -360,8 +369,11 @@
         },
         success: function(response) {
           let linkTracking = `https://${domain}/t/${response.data}`;
+          let linkTrackingLong = `https://${domain}/d?oid=${campaignId}&aid=${affId}` + getSubIdQuery(sub1, sub2,
+            sub3, sub4);
           $("#generate-link").prop("disabled", true);
           $("#link-tracking").val(linkTracking);
+          $("#link-tracking-long").val(linkTrackingLong);
           $("#link-generate-area").removeClass("visually-hidden");
           $("#generate-link").html('Tạo Link');
           $("#generate-link").prop("disabled", false);
@@ -375,6 +387,24 @@
       copyText[0].setSelectionRange(0, 99999);
       document.execCommand('copy');
       toastShow();
+    }
+
+    function getSubIdQuery(sub1, sub2, sub3, sub4) {
+      let query = "";
+      if (sub1) {
+        query += `&sub1=${sub1}`;
+      }
+      if (sub2) {
+        query += `&sub2=${sub2}`;
+      }
+      if (sub3) {
+        query += `&sub3=${sub3}`;
+      }
+      if (sub4) {
+        query += `&sub4=${sub4}`;
+      }
+
+      return query;
     }
   </script>
 @endsection

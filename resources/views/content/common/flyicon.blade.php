@@ -35,7 +35,7 @@
         }, document.head.appendChild(s);
     });
 
-    // https://cdn.jsdelivr.net/gh/lmquang96/TK-Global@v1.0.2.2/public/assets/lib/flyicon.min.js
+    // https://cdn.jsdelivr.net/gh/tk-global-asia/publisher@main/flyicon.min.js
   </script>
 </body>
 
