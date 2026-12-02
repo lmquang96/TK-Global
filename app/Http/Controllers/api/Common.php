@@ -56,7 +56,7 @@ class Common extends Controller
         foreach ($shopeeUrls as $key => $shopeeUrl) {
           $urls[] = $shopeeUrl;
           if ($key % 2 == 0) {
-            $urls[] = $tiktokUrls;
+            $urls[] = $tiktokUrls[0];
           }
         }
         $flyBanner = ['https://static.masothue.com/images/san-deal.png'];
