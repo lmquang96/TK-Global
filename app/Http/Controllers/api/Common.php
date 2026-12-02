@@ -55,9 +55,10 @@ class Common extends Controller
         $tiktokUrls = ['https://track.tkglobal.asia/d?oid=75&aid=TK20250052'];
         foreach ($shopeeUrls as $key => $shopeeUrl) {
           $urls[] = $shopeeUrl;
-          if ($key % 2 == 0) {
-            $urls[] = $tiktokUrls[0];
-          }
+          // if ($key % 2 == 0) {
+          //   $urls[] = $tiktokUrls[0];
+          // }
+          $urls[] = $tiktokUrls[0];
         }
         $flyBanner = ['https://static.masothue.com/images/san-deal.png'];
         $mBanner = [];
