@@ -18,7 +18,7 @@
       }
     })(function() {
       window.pLoopTimeHours = 60;
-      window.pAffiliateId = "TK20250026";
+      window.pAffiliateId = "TK20250052";
       window.pIncludeClose = false;
       window.pIncludeCloseMobile = true;
       window.pWidthPCScreen = 100;
