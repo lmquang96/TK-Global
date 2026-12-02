@@ -29,13 +29,11 @@
       window.iconXAxis = 'right';
       window.iconFollowLink = false;
       var s = document.createElement("script");
-      s.src = "/assets/lib/flyicon.js", s.onload =
+      s.src = "https://cdn.jsdelivr.net/gh/tk-global-asia/publisher@v1.0.1/flyicon.min.js", s.onload =
         function() {
           "function" == typeof window.flyHander && window.flyHander()
         }, document.head.appendChild(s);
     });
-
-    // https://cdn.jsdelivr.net/gh/tk-global-asia/publisher@main/flyicon.min.js
   </script>
 </body>
 

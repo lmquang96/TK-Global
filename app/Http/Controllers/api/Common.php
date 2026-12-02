@@ -42,6 +42,26 @@ class Common extends Controller
         $flyBanner = ['https://static.masothue.com/images/san-deal.png'];
         $mBanner = [];
         break;
+      case 'TK20250052':
+        $shopeeBaseUrl = 'https://track.tkglobal.asia/d?oid=10&aid=TK20250052';
+        $shopeeUrls = [
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F796123153%2F22989632674',
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F89827191%2F28776734229',
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F1604253006%2F48804118731',
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F1146758195%2F28100658350',
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F1627471749%2F40229305578',
+          $shopeeBaseUrl.'&url=https%3A%2F%2Fshopee.vn%2Fproduct%2F938402459%2F28818204493',
+        ];
+        $tiktokUrls = ['https://track.tkglobal.asia/d?oid=75&aid=TK20250052'];
+        foreach ($shopeeUrls as $key => $shopeeUrl) {
+          $urls[] = $shopeeUrl;
+          if ($key % 2 == 0) {
+            $urls[] = $tiktokUrls;
+          }
+        }
+        $flyBanner = ['https://static.masothue.com/images/san-deal.png'];
+        $mBanner = [];
+        break;
       default:
         # code...
         break;
