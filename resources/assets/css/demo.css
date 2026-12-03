@@ -156,6 +156,10 @@ table tr td {
   min-width: 400px;
 }
 
+#info div table {
+  overflow: auto;
+}
+
 #info table th,
 #info table td {
   border-width: 1px !important;
