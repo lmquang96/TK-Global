@@ -150,3 +150,15 @@
 table tr td {
   line-break: anywhere;
 }
+
+#info table {
+  border-collapse: collapse;
+  min-width: 400px;
+}
+
+#info table th,
+#info table td {
+  border-width: 1px !important;
+  border-style: solid !important;
+  padding: 4px;
+}
