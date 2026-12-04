@@ -69,7 +69,7 @@ class ScanPartnerizeService
           ->pluck('rate')->first();
 
         if (!$comRate) {
-          $comRate = 0.7;
+          $comRate = 0.8;
         }
 
         $comRate = floatval($comRate);

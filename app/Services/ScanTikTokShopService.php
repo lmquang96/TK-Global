@@ -11,6 +11,7 @@ use App\Models\Click;
 use App\Models\Conversion;
 use App\Models\Config;
 use App\Models\Profile;
+use App\Services\Shared\CommissionService;
 
 class ScanTikTokShopService
 {
@@ -18,6 +19,10 @@ class ScanTikTokShopService
   const VAT_RATE = 1.08;
 
   private string $baseUrl = 'https://open-api.tiktokglobalshop.com';
+
+  public function __construct(
+    private readonly CommissionService $commissionService
+  ) {}
 
   public function scan(int $timeGe, int $timeLt, int $pageSize = 100, ?string $pageToken = null)
   {
@@ -102,8 +107,8 @@ class ScanTikTokShopService
 
           $accountType = Profile::where('user_id', $click->user_id)->pluck('account_type')->first();
 
-          $foreignVAT = $this->getForeignVAT($accountType);
-          $saleVAT = $this->getSaleVAT($accountType);
+          $foreignVAT = $this->commissionService->getForeignVAT($accountType);
+          $saleVAT = $this->commissionService->getSaleVAT($accountType);
 
           $comRate = CommissionRate::where('user_id', $click->user_id)
             ->pluck('rate')->first();
@@ -261,67 +266,5 @@ class ScanTikTokShopService
     }
 
     return $accessToken;
-  }
-
-  private function getForeignVAT($type) {
-    $rate = 1;
-    switch ($type) {
-      case 'domestic_individual':
-        $rate = 1;
-        break;
-
-      case 'individual_business':
-        $rate = 1;
-        break;
-
-      case 'domestic_company':
-        $rate = 1;
-        break;
-
-      case 'foreign_individual':
-        $rate = 1.1;
-        break;
-
-      case 'foreign_company':
-        $rate = 1.1;
-        break;
-      
-      default:
-        # code...
-        break;
-    }
-
-    return $rate;
-  }
-
-  private function getSaleVAT($type) {
-    $rate = 1;
-    switch ($type) {
-      case 'domestic_individual':
-        $rate = 1;
-        break;
-
-      case 'individual_business':
-        $rate = 1;
-        break;
-
-      case 'domestic_company':
-        $rate = 1;
-        break;
-
-      case 'foreign_individual':
-        $rate = self::VAT_RATE;
-        break;
-
-      case 'foreign_company':
-        $rate = self::VAT_RATE;
-        break;
-      
-      default:
-        # code...
-        break;
-    }
-
-    return $rate;
   }
 }

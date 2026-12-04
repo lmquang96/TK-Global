@@ -10,6 +10,7 @@ use App\Http\Controllers\api\publisher\ReportController;
 use App\Http\Controllers\links\Main as LinkMain;
 use App\Models\CampaignPostback;
 use App\Models\Conversion;
+use App\Services\ScanConversionsService;
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
@@ -54,4 +55,9 @@ Route::get('/tiktok/callback', function (Request $request) {
   $state = $request->query('state');
 
   dd($code, $state);
+});
+
+Route::get('debug-postback', function (Request $request, ScanConversionsService $scan) {
+  $id = data_get($request->all(), 'id');
+  $scan->scan($id);
 });
