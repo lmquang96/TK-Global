@@ -137,7 +137,8 @@ class ScanTikTokShopService
             'sub1' => $click->sub1,
             'sub2' => $click->sub2,
             'sub3' => $click->sub3,
-            'sub4' => $click->sub4
+            'sub4' => $click->sub4,
+            'click_time' => $click->created_at
           ];
 
           // dd($insertData);

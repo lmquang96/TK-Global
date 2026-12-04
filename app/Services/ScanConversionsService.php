@@ -218,6 +218,7 @@ class ScanConversionsService
             'sub2' => $click->sub2,
             'sub3' => $click->sub3,
             'sub4' => $click->sub4,
+            'click_time' => $click->created_at
           ], [
             'campaign_id',
             'order_code',

@@ -223,7 +223,12 @@ class UploadOrderJob implements ShouldQueue
         'user_id' => $userId,
         // 'user_id' => 8,
         'created_at' => Carbon::now(),
-        'updated_at' => Carbon::now()
+        'updated_at' => Carbon::now(),
+        'sub1' => $clickData->linkHistory->sub1,
+        'sub2' => $clickData->linkHistory->sub2,
+        'sub3' => $clickData->linkHistory->sub3,
+        'sub4' => $clickData->linkHistory->sub4,
+        'click_time' => $clickData->created_at
       ];
     }
 
@@ -652,7 +657,12 @@ class UploadOrderJob implements ShouldQueue
         'click_id' => $clickId,
         'user_id' => $userId,
         'created_at' => Carbon::now(),
-        'updated_at' => Carbon::now()
+        'updated_at' => Carbon::now(),
+        'sub1' => $clickData->linkHistory->sub1,
+        'sub2' => $clickData->linkHistory->sub2,
+        'sub3' => $clickData->linkHistory->sub3,
+        'sub4' => $clickData->linkHistory->sub4,
+        'click_time' => $clickData->created_at
       ];
     }
 
