@@ -134,6 +134,10 @@ class ScanTikTokShopService
             'click_id' => $click->click_id,
             'user_id' => $click->user_id,
             'updated_at' => now(),
+            'sub1' => $click->sub1,
+            'sub2' => $click->sub2,
+            'sub3' => $click->sub3,
+            'sub4' => $click->sub4
           ];
 
           // dd($insertData);
