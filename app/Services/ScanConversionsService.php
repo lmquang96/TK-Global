@@ -186,6 +186,9 @@ class ScanConversionsService
           ->select('link_histories.*', 'clicks.id as click_id')
           ->where('clicks.code', $data->cid)
           ->first();
+        if(!$click) {
+          continue;
+        }
         $comRate = 0.8;
         $items = $data->products;
 
