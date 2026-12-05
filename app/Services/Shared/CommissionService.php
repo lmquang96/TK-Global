@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Log;
 
 class CommissionService
 {
+  const USD_VND_RATE = 22500;
+  const VAT_RATE = 1.08;
+  
   public function getForeignVAT($type) {
     $rate = 1;
     switch ($type) {
