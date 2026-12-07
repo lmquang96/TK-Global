@@ -897,11 +897,9 @@ class UploadOrderJob implements ShouldQueue
 
   private function callUserPostback($item, $cidInfo)
   {
-    dd($cidInfo[$item['click_id']]->linkHistory->sub1);
     switch ($item['user_id']) {
       case 66:
-        $subid = $cidinfo[$item['click_id']]['sub1'] ?? '';
-        dd($item['click_id'], $cidinfo[$item['click_id']]);
+        $subid = $cidInfo[$item['click_id']]->linkHistory->sub1 ?? '';
         $payout = $item['commission_pub']/26000;
         $url = 'https://blnciaga.com/1e52a83/postback';
 
