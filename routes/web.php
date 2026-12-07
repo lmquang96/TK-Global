@@ -10,6 +10,7 @@ use App\Http\Controllers\profile\Main as ProfileMain;
 use App\Http\Controllers\guides\Main as GuideMain;
 use App\Http\Controllers\links\Main as LinkMain;
 use App\Http\Controllers\api\Common;
+use App\Http\Controllers\PostbackConfigController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 
@@ -87,5 +88,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::prefix('/links')->group(function () {
     Route::post('/store-history', [LinkMain::class, 'storeHistory'])->name('links-store-history');
     Route::get('/history', [LinkMain::class, 'history'])->name('links-history');
+  });
+
+  Route::prefix('postbacks')
+  ->name('postbacks.')
+  ->group(function () {
+      Route::resource(
+          'configs',
+          PostbackConfigController::class
+      )->except(['show']);
   });
 });

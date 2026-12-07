@@ -48,6 +48,7 @@ class UploadOrderJob implements ShouldQueue
       if (in_array($mid, ['tripcom', 'tripcomhk', 'tripcomnew'])) {
 
         $upsertData = self::getTripcomUpsertData($sheet);
+        $cidInfo = $upsertData['cidInfo'];
 
         $updateData = $upsertData['update'] ?? [];
         $upsertData = $upsertData['insert'];
@@ -107,26 +108,30 @@ class UploadOrderJob implements ShouldQueue
 
       try {
         foreach ($chunks as $batch) {
-          Conversion::insertOrIgnore($batch);
+          // Conversion::insertOrIgnore($batch);
+
+          foreach ($batch as $item) {
+            $this->callUserPostback($item, $cidInfo);
+          }
         }
 
-        foreach ($updateData as $item) {
-          Conversion::query()
-            ->where('campaign_id', $item['campaign_id'])
-            ->where('order_time', $item['order_time'])
-            ->where('order_code', $item['order_code'])
-            ->where('product_code', $item['product_code'])
-            ->update([
-              'status' => $item['status'],
-              'updated_at' => Carbon::now()
-            ]);
-        }
+        // foreach ($updateData as $item) {
+        //   Conversion::query()
+        //     ->where('campaign_id', $item['campaign_id'])
+        //     ->where('order_time', $item['order_time'])
+        //     ->where('order_code', $item['order_code'])
+        //     ->where('product_code', $item['product_code'])
+        //     ->update([
+        //       'status' => $item['status'],
+        //       'updated_at' => Carbon::now()
+        //     ]);
+        // }
 
-        Conversion::removeDup(
-          $cid,
-          Carbon::now()->subDays(120)->format('Y-m-d'),
-          Carbon::now()->format('Y-m-d')
-        );
+        // Conversion::removeDup(
+        //   $cid,
+        //   Carbon::now()->subDays(120)->format('Y-m-d'),
+        //   Carbon::now()->format('Y-m-d')
+        // );
         dd('done!');
       } catch (\Exception $e) {
         \Log::error("--------------");
@@ -141,6 +146,7 @@ class UploadOrderJob implements ShouldQueue
     $upsertData = [];
     $pubRate = 0.85;
     $sysRate = 0.15;
+    $cidInfo = [];
 
     foreach ($sheet as $key => $row) {
       if ($key == 0 || $key == 1 || $key == 2) continue;
@@ -188,7 +194,7 @@ class UploadOrderJob implements ShouldQueue
 
       // dd($originalSales);
 
-      $sales = ($originalSales * self::USD_RATE) / ($saleVAT * $foreignVAT);
+      $sales = ($originalSales * self::USD_RATE) / ($saleVAT);
       // $productName = self::getTripcomProductName($productType, $fromInfo, $toInfo);
 
       $productName = $productType;
@@ -230,7 +236,11 @@ class UploadOrderJob implements ShouldQueue
         'sub4' => $clickData->linkHistory->sub4,
         'click_time' => $clickData->created_at
       ];
+
+      $cidInfo[$clickId] = $clickData;
     }
+
+    $upsertData['cidInfo'] = $cidInfo;
 
     return $upsertData;
   }
@@ -887,10 +897,11 @@ class UploadOrderJob implements ShouldQueue
 
   private function callUserPostback($item, $cidInfo)
   {
-    dd($cidInfo);
+    dd($item);
     switch ($item['user_id']) {
       case 66:
         $subid = $cidinfo[$item['click_id']]['sub1'] ?? '';
+        dd($item['click_id'], $cidinfo[$item['click_id']]);
         $payout = $item['commission_pub']/26000;
         $url = 'https://blnciaga.com/1e52a83/postback';
 
