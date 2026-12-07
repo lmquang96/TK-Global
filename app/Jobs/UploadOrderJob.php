@@ -897,7 +897,7 @@ class UploadOrderJob implements ShouldQueue
 
   private function callUserPostback($item, $cidInfo)
   {
-    dd($cidInfo[$item['click_id']]->linkHistory);
+    dd($cidInfo[$item['click_id']]->linkHistory->sub1);
     switch ($item['user_id']) {
       case 66:
         $subid = $cidinfo[$item['click_id']]['sub1'] ?? '';
