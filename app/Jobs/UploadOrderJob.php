@@ -23,7 +23,7 @@ class UploadOrderJob implements ShouldQueue
 
   const USD_RATE = 22500;
   const KLOOK_ID = 1;
-  const VAT_RATE = 1.08;
+  const VAT_RATE = 1.1;
 
   /**
    * Create a new job instance.
@@ -194,7 +194,7 @@ class UploadOrderJob implements ShouldQueue
 
       // dd($originalSales);
 
-      $sales = ($originalSales * self::USD_RATE) / ($saleVAT);
+      $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
       // $productName = self::getTripcomProductName($productType, $fromInfo, $toInfo);
 
       $productName = $productType;
@@ -635,12 +635,12 @@ class UploadOrderJob implements ShouldQueue
       $foreignVAT = $this->getForeignVAT($accountType);
       $saleVAT = $this->getSaleVAT($accountType);
 
-      $sales = ($originalSales * self::USD_RATE) / ($saleVAT * $foreignVAT);
+      $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
       $productName = trim($row['prodname']);
 
       $sumCom = (floatval(str_replace(",", ".", trim($row['commission_amount']))));
-      $commissionPub = ($sumCom * self::USD_RATE * $pubRate) / ($foreignVAT * self::VAT_RATE);
-      $commissionSys = ($sumCom * self::USD_RATE * $sysRate) / ($foreignVAT * self::VAT_RATE);
+      $commissionPub = ($sumCom * self::USD_RATE * $pubRate) / self::VAT_RATE;
+      $commissionSys = ($sumCom * self::USD_RATE * $sysRate) / self::VAT_RATE;
       $status = 'Pending';
       if (trim($row['orderstatus']) == 'BACK') {
         // $status = 'Approved';
