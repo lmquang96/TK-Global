@@ -94,8 +94,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
   ->name('postbacks.')
   ->group(function () {
       Route::resource(
-          'configs',
-          PostbackConfigController::class
+        'configs',
+        PostbackConfigController::class
       )->except(['show']);
   });
 });

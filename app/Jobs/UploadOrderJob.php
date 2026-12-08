@@ -108,30 +108,30 @@ class UploadOrderJob implements ShouldQueue
 
       try {
         foreach ($chunks as $batch) {
-          // Conversion::insertOrIgnore($batch);
+          Conversion::insertOrIgnore($batch);
 
-          foreach ($batch as $item) {
-            $this->callUserPostback($item, $cidInfo);
-          }
+          // foreach ($batch as $item) {
+          //   $this->callUserPostback($item, $cidInfo);
+          // }
         }
 
-        // foreach ($updateData as $item) {
-        //   Conversion::query()
-        //     ->where('campaign_id', $item['campaign_id'])
-        //     ->where('order_time', $item['order_time'])
-        //     ->where('order_code', $item['order_code'])
-        //     ->where('product_code', $item['product_code'])
-        //     ->update([
-        //       'status' => $item['status'],
-        //       'updated_at' => Carbon::now()
-        //     ]);
-        // }
+        foreach ($updateData as $item) {
+          Conversion::query()
+            ->where('campaign_id', $item['campaign_id'])
+            ->where('order_time', $item['order_time'])
+            ->where('order_code', $item['order_code'])
+            ->where('product_code', $item['product_code'])
+            ->update([
+              'status' => $item['status'],
+              'updated_at' => Carbon::now()
+            ]);
+        }
 
-        // Conversion::removeDup(
-        //   $cid,
-        //   Carbon::now()->subDays(120)->format('Y-m-d'),
-        //   Carbon::now()->format('Y-m-d')
-        // );
+        Conversion::removeDup(
+          $cid,
+          Carbon::now()->subDays(120)->format('Y-m-d'),
+          Carbon::now()->format('Y-m-d')
+        );
         dd('done!');
       } catch (\Exception $e) {
         \Log::error("--------------");

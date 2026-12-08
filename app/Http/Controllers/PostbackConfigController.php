@@ -32,6 +32,7 @@ class PostbackConfigController extends Controller
 
     public function store(StorePostbackConfigRequest $request)
     {
+        dd('???');
         $this->service->create(
             Auth::id(),
             $request->validated()
