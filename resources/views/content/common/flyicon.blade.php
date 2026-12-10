@@ -29,7 +29,7 @@
       window.iconXAxis = 'right';
       window.iconFollowLink = false;
       var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/gh/tk-global-asia/publisher@v1.0.1/flyicon.min.js", s.onload =
+      s.src = "https://cdn.jsdelivr.net/gh/tk-global-asia/publisher@v1.0.2/flyicon.min.js", s.onload =
         function() {
           "function" == typeof window.flyHander && window.flyHander()
         }, document.head.appendChild(s);
