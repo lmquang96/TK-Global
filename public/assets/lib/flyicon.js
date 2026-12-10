@@ -134,7 +134,7 @@ async function flyHander() {
         pSetLog('pUrlIndex', pIndex);
         pIncludeCloseDevice = false;
         // window.open(pDeeplink(pUrls[pIndex]), "_blank", 'noopener');
-        window.open(pUrls[pIndex], '_blank', 'noopener');
+        window.open(pUrls[pIndex], '_blank', 'noreferrer,noopener');
       }
 
       if (document.querySelector('#pvoucher-live-close') != null) {
@@ -172,7 +172,7 @@ async function flyHander() {
 
           pIncludeCloseDevice = false;
           pSetLog('pUrlIndex', 0);
-          window.open(pUrls[0], '_blank', 'noopener');
+          window.open(pUrls[0], '_blank', 'noreferrer,noopener');
         }
       }
 
