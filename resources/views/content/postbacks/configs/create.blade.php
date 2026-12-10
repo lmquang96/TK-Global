@@ -12,8 +12,7 @@
 @endsection
 
 @section('page-style')
-  @vite('resources/assets/vendor/scss/pages/page-icons.scss')
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select-5@1.0.1/css/bootstrap-select.min.css">
+  @vite(['resources/assets/vendor/scss/pages/page-icons.scss', 'resources/assets/vendor/libs/bootstrap-select/bootstrap-select.css'])
 @endsection
 
 @section('content')
@@ -45,7 +44,7 @@
                 </div>
                 <div class="col-md-6">
                   <label for="campagin_id" class="form-label">Chiến dịch</label>
-                  <select id="campagin_id" class="selectpicker" name="campagin_id" data-live-search="true"
+                  <select id="campagin_id" class="selectpicker w-100" name="campagin_id" data-live-search="true"
                     data-style="btn-default">
                     <option value="shopee" data-tokens="shopee">Shopee</option>
                     <option value="tiktok" data-tokens="tiktok">Tiktok</option>
@@ -106,10 +105,10 @@
   <!--/ Card layout -->
 @endsection
 @section('page-script')
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-select-5@1.0.1/js/bootstrap-select.min.js"></script>
+  @vite(['resources/assets/vendor/libs/bootstrap-select/bootstrap-select.js'])
   <script>
-    $(document).ready(function() {
-      $(".selectpicker").selectpicker();
-    });
+    // $(document).ready(function() {
+    //   $(".selectpicker").selectpicker();
+    // });
   </script>
 @endsection

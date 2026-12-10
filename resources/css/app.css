@@ -19,3 +19,12 @@
 .autoComplete_wrapper > ul > li mark {
   color: #696cff !important;
 }
+
+.dropdown.bootstrap-select {
+  border: var(--bs-border-width) solid #ced1d5;
+  border-radius: var(--bs-border-radius);
+}
+
+.dropdown.bootstrap-select:hover:not([disabled]):not([focus]) {
+  border-color: #7a838b;
+}
