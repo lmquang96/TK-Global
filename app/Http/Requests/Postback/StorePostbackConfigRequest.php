@@ -6,6 +6,9 @@ use App\Enums\Postback\PostbackEvent;
 use App\Enums\Postback\PostbackMethod;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use App\Services\Postback\PostbackTemplateService;
+use Illuminate\Validation\Validator;
+use InvalidArgumentException;
 
 class StorePostbackConfigRequest extends FormRequest
 {
@@ -89,5 +92,104 @@ class StorePostbackConfigRequest extends FormRequest
                 'max:20',
             ],
         ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+
+                if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                $service = app(PostbackTemplateService::class);
+
+                // Validate URL template
+                if ($this->filled('url')) {
+                    try {
+                        $service->validateUrlTemplate(
+                            $this->input('url')
+                        );
+                    } catch (InvalidArgumentException $e) {
+                        $validator->errors()->add(
+                            'url',
+                            $e->getMessage()
+                        );
+                    }
+                }
+
+                // Validate headers and body
+                foreach (['headers', 'body'] as $field) {
+
+                    $value = $this->input($field);
+
+                    if (!is_array($value)) {
+                        continue;
+                    }
+
+                    try {
+                        $service->validateArrayTemplate($value);
+                    } catch (InvalidArgumentException $e) {
+                        $validator->errors()->add(
+                            $field,
+                            $e->getMessage()
+                        );
+                    }
+                }
+            }
+        ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $service = app(
+                \App\Services\Postback\PostbackTemplateService::class
+            );
+
+            if ($this->filled('url')) {
+                try {
+                    $service->validateUrlTemplate(
+                        $this->input('url')
+                    );
+                } catch (\InvalidArgumentException $e) {
+                    $validator->errors()->add(
+                        'url',
+                        $e->getMessage()
+                    );
+                }
+            }
+
+            foreach (['headers', 'body'] as $field) {
+                $values = $this->input($field);
+
+                if (!is_array($values)) {
+                    continue;
+                }
+
+                try {
+                    array_walk_recursive(
+                        $values,
+                        function ($value) use ($service) {
+                            if (is_string($value)) {
+                                $service->validateTemplate(
+                                    $value
+                                );
+                            }
+                        }
+                    );
+                } catch (\InvalidArgumentException $e) {
+                    $validator->errors()->add(
+                        $field,
+                        $e->getMessage()
+                    );
+                }
+            }
+        });
     }
 }

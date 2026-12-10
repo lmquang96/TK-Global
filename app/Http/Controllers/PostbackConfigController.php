@@ -32,15 +32,14 @@ class PostbackConfigController extends Controller
 
     public function store(StorePostbackConfigRequest $request)
     {
-        dd('???');
         $this->service->create(
             Auth::id(),
             $request->validated()
         );
 
         return redirect()
-            ->route('content.postbacks.configs.index')
-            ->with('success', 'Postback created successfully.');
+            ->route('postbacks.configs.index')
+            ->with('message', 'Tạo thành công!');
     }
 
     public function edit(int $config)
@@ -66,7 +65,7 @@ class PostbackConfigController extends Controller
         );
 
         return redirect()
-            ->route('content.postbacks.configs.index')
+            ->route('postbacks.configs.index')
             ->with('success', 'Postback updated successfully.');
     }
 
@@ -78,7 +77,7 @@ class PostbackConfigController extends Controller
         );
 
         return redirect()
-            ->route('content.postbacks.configs.index')
+            ->route('postbacks.configs.index')
             ->with('success', 'Postback deleted successfully.');
     }
 }

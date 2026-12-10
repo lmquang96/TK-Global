@@ -22,20 +22,18 @@
     <div class="col">
       <div class="card">
         <div class="card-body">
-          <form action="{{ route('campaigns') }}" method="GET">
-            <div class="row">
-              <div class="col-sm-6 col-md-4 mt-2 mt-md-0">
-                <label class="form-label">Postback search</label>
-                <input type="text" class="form-control" id="autoComplete" name="keyword"
-                  value="{{ request('keyword') }}" placeholder="Search postbacks..." />
-              </div>
-              <div class="col-sm-6 col-md-3 mt-4 mt-sm-auto">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                  <span class="tf-icons bx bx-plus bx-18px me-2"></span>Thêm postback
-                </button>
-              </div>
+          <div class="row">
+            <div class="col-sm-6 col-md-4 mt-2 mt-md-0">
+              <label class="form-label">Postback search</label>
+              <input type="text" class="form-control" id="autoComplete" name="keyword" value="{{ request('keyword') }}"
+                placeholder="Search postbacks..." />
             </div>
-          </form>
+            <div class="col-sm-6 col-md-3 mt-4 mt-sm-auto">
+              <a href="{{ route('postbacks.configs.create') }}" class="btn btn-primary" style="width: 100%;">
+                <span class="tf-icons bx bx-plus bx-18px me-2"></span>Thêm postback
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -75,7 +73,13 @@
                         <td>
                           <div class="d-flex grap">
                             <div class="cursor-pointer mx-1"><i class="bx bxs-pencil" style="color: #696cf;f"></i></div>
-                            <div class="cursor-pointer mx-1"><i class="bx bxs-trash" style="color: #696cf;f"></i></div>
+                            <form id="detele-postback" action="{{ route('postbacks.configs.destroy', $item->id) }}"
+                              method="POST">
+                              @csrf
+                              @method('DELETE')
+                              <div class="cursor-pointer mx-1 btn-delete-postback"><i class="bx bxs-trash"
+                                  style="color: #696cff;"></i></div>
+                            </form>
                           </div>
                         </td>
                       </tr>
@@ -96,11 +100,29 @@
   </div>
   <!--/ Text alignment -->
   <!-- Toast with Placements -->
-  <x-toast type="info" message="Đăng ký rút tiền thành công!" />
+  @if (\Session::has('message'))
+    <x-toast type="info" message="{{ \Session::get('message') }}" />
+  @endif
+  @if ($errors->any())
+    <x-toast type="error" message="{{ $errors->first() }}" />
+  @endif
   <!-- Toast with Placements -->
 
   <!--/ Card layout -->
 @endsection
 @section('page-script')
-  <script></script>
+
+  <script>
+    $(document).ready(function() {
+      @if (Session::has('message') || $errors->any())
+        {
+          toastShow();
+        }
+      @endif
+    });
+
+    $(".btn-delete-postback").click(function() {
+      $(this).parent().submit();
+    });
+  </script>
 @endsection
