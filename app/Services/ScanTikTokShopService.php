@@ -182,7 +182,17 @@ class ScanTikTokShopService
         $payout = $item['commission_pub']/26000;
         $url = 'https://blnciaga.com/1e52a83/postback';
 
-        $response = Http::get($url, [
+        $response = Http::connectTimeout(15)
+        ->timeout(30)
+        ->retry(2, 3000, function ($exception) {
+        return $exception instanceof
+          \Illuminate\Http\Client\ConnectionException
+          && str_contains(
+            $exception->getMessage(),
+            'Resolving timed out'
+          );
+        })
+        ->get($url, [
           'subid' => $subid,
           'payout' => $payout,
           'status' => 'lead'
