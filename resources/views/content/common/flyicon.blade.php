@@ -25,7 +25,7 @@
       window.pWidthMobileScreen = 100;
       window.iconPosition = 50;
       window.pSleepMinutes = 0.01;
-      window.pDelayMinutes = 0.01;
+      window.pDelayMinutes = 0.1;
       window.iconXAxis = 'right';
       window.iconFollowLink = false;
       var s = document.createElement("script");

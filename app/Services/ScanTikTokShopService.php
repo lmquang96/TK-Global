@@ -167,9 +167,9 @@ class ScanTikTokShopService
           ]
         );
 
-        // foreach ($chunk as $key => $item) {
-        //   $this->callUserPostback($item, $cidinfo);
-        // }
+        foreach ($chunk as $key => $item) {
+          $this->callUserPostback($item, $cidinfo);
+        }
       }
     } while (!empty($pageToken) && $itemScan < $totalItem);
   }
@@ -189,6 +189,8 @@ class ScanTikTokShopService
         ]);
 
         Log::info($response->json());
+
+        sleep(2);
 
         break;
 
