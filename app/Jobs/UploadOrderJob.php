@@ -110,9 +110,9 @@ class UploadOrderJob implements ShouldQueue
         foreach ($chunks as $batch) {
           Conversion::insertOrIgnore($batch);
 
-          // foreach ($batch as $item) {
-          //   $this->callUserPostback($item, $cidInfo);
-          // }
+          foreach ($batch as $item) {
+            $this->callUserPostback($item, $cidInfo);
+          }
         }
 
         foreach ($updateData as $item) {
