@@ -39,6 +39,6 @@ class ClickService
           ->where('name', 'like', '%' . $keyword . '%');
       })
       ->where('user_id', Auth::user()->id)
-      ->count();
+      ->sum('total_clicks');
   }
 }
