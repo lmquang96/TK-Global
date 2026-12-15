@@ -14,7 +14,7 @@ class ClickService
     $clicks = ClickSummary::query()
       ->when($request->date, function ($q, $date) {
         $dateArray = explode(" - ", $date);
-        $q->whereBetween('created_at', [$dateArray[0] . ' 00:00:00', $dateArray[1] . ' 23:59:59']);
+        $q->whereBetween('click_summaries.created_at', [$dateArray[0] . ' 00:00:00', $dateArray[1] . ' 23:59:59']);
       })
       ->when($request->keyword, function ($q, $keyword) {
         return $q->join('campaigns', 'campaigns.id', '=', 'click_summaries.campaign_id')
@@ -32,7 +32,7 @@ class ClickService
     return ClickSummary::query()
       ->when($request->date, function ($q, $date) {
         $dateArray = explode(" - ", $date);
-        $q->whereBetween('created_at', [$dateArray[0] . ' 00:00:00', $dateArray[1] . ' 23:59:59']);
+        $q->whereBetween('click_summaries.created_at', [$dateArray[0] . ' 00:00:00', $dateArray[1] . ' 23:59:59']);
       })
       ->when($request->keyword, function ($q, $keyword) {
         return $q->join('campaigns', 'campaigns.id', '=', 'click_summaries.campaign_id')
