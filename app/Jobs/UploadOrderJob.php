@@ -926,7 +926,7 @@ class UploadOrderJob implements ShouldQueue
         Log::info('Response: ' . $response->json());
         Log::info('===============');
 
-        sleep(2);
+        sleep(1);
 
         break;
 
