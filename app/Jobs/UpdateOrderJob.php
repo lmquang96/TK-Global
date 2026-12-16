@@ -256,7 +256,6 @@ class UpdateOrderJob implements ShouldQueue
     $sysRate = 0.15;
 
     foreach ($sheet as $key => $row) {
-      dd($row);
       // $subid = $row['tripsub1'];
 
       // $clickData = Click::where('code', $subid)->first();
@@ -282,7 +281,7 @@ class UpdateOrderJob implements ShouldQueue
       $productCode = $row['site_id'];
       $quantity = 1;
 
-      $originalSales = self::convertUSD(trim($row['booking_amount']));
+      $originalSales = self::convertUSD(trim($row['amount']));
 
       $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
       $productName = trim($row['prod_sub_type']);
