@@ -98,12 +98,12 @@ class UpdateOrderJob implements ShouldQueue
           // );
 
           Conversion::query()
-            ->where('campaign_id', $item['campaign_id'])
+            // ->where('campaign_id', $item['campaign_id'])
             ->where('order_code', $item['order_code'])
             ->where('product_code', $item['product_code'])
             ->update([
               'status' => $item['status'],
-              'comment' => $item['comment'],
+              // 'comment' => $item['comment'],
               'updated_at' => Carbon::now()
             ]);
         }
@@ -300,9 +300,9 @@ class UpdateOrderJob implements ShouldQueue
         $status = 'Approved';
       } elseif (trim($row['booking_status']) == 'Canceled') {
         $status = 'Cancelled';
-        $sales = abs($sales);
-        $commissionPub = abs($commissionPub);
-        $commissionSys = abs($commissionSys);
+        // $sales = abs($sales);
+        // $commissionPub = abs($commissionPub);
+        // $commissionSys = abs($commissionSys);
       }
 
       // $upsertData[$arrayKey][] = [
@@ -336,11 +336,9 @@ class UpdateOrderJob implements ShouldQueue
         'updated_at' => Carbon::now(),
         // 'comment' => 'payment 202603-1'
       ];
-
-      dd($update);
     }
 
-    return $upsertData;
+    return $update;
   }
 
   public static function getInvolveUpdateData(array $sheet)
