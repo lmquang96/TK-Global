@@ -102,9 +102,7 @@ class UpdateOrderJob implements ShouldQueue
             ->where('order_code', $item['order_code'])
             ->where('product_code', $item['product_code'])
             ->update([
-              'unit_price' => $item['unit_price'],
-              'commission_pub' => $item['commission_pub'],
-              'commission_sys' => $item['commission_sys'],
+              'status' => $item['status'],
               'comment' => $item['comment'],
               'updated_at' => Carbon::now()
             ]);
@@ -279,24 +277,24 @@ class UpdateOrderJob implements ShouldQueue
       $time = Carbon::parse(trim($row['date_gmt8']));
       
       $productCode = $row['site_id'];
-      $quantity = 1;
+      // $quantity = 1;
 
       $originalSales = floatval(trim($row['amount']));
 
-      $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
-      $productName = trim($row['prod_sub_type']);
-      // $sumCom = (self::convertUSD(trim($row['commission_amount']))) / self::VAT_RATE;
-      $sumCom = self::tripcomComissionRate($productType, $departureCountry, $arrivalCountry, $sales);
+      // $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
+      // $productName = trim($row['prod_sub_type']);
+      // // $sumCom = (self::convertUSD(trim($row['commission_amount']))) / self::VAT_RATE;
+      // $sumCom = self::tripcomComissionRate($productType, $departureCountry, $arrivalCountry, $sales);
 
-      if ($sumCom < 0) {
+      if ($originalSales < 0) {
         dd('check');
         // $subOrderCode = '_refunded';
       }
 
       $orderCode = trim($row['booking_id']) . $subOrderCode;
 
-      $commissionPub = $sumCom * self::USD_RATE * $pubRate;
-      $commissionSys = $sumCom * self::USD_RATE * $sysRate;
+      // $commissionPub = $sumCom * self::USD_RATE * $pubRate;
+      // $commissionSys = $sumCom * self::USD_RATE * $sysRate;
       $status = 'Pending';
       if (trim($row['booking_status']) == 'Successful') {
         $status = 'Approved';
@@ -328,13 +326,13 @@ class UpdateOrderJob implements ShouldQueue
       $update[] = [
         'order_code' => $orderCode,
         'order_time' => $time,
-        'unit_price' => $sales,
-        'quantity' => $quantity,
-        'commission_pub' => $commissionPub,
-        'commission_sys' => $commissionSys,
+        // 'unit_price' => $sales,
+        // 'quantity' => $quantity,
+        // 'commission_pub' => $commissionPub,
+        // 'commission_sys' => $commissionSys,
         'status' => $status,
         'product_code' => $productCode,
-        'product_name' => $productName,
+        // 'product_name' => $productName,
         'updated_at' => Carbon::now(),
         // 'comment' => 'payment 202603-1'
       ];
