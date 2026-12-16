@@ -78,39 +78,39 @@ class UpdateOrderJob implements ShouldQueue
 
       try {
         foreach ($updateData as $item) {
-          Conversion::upsert(
-            [
-              $item
-            ],
-            [
-              'campaign_id',
-              'order_code',
-              'product_code',
-            ],
-            [
-              'unit_price',
-              'quantity',
-              'commission_pub',
-              'commission_sys',
-              'comment',
-              'updated_at',
-            ]
-          );
+          // Conversion::upsert(
+          //   [
+          //     $item
+          //   ],
+          //   [
+          //     'campaign_id',
+          //     'order_code',
+          //     'product_code',
+          //   ],
+          //   [
+          //     'unit_price',
+          //     'quantity',
+          //     'commission_pub',
+          //     'commission_sys',
+          //     'comment',
+          //     'updated_at',
+          //   ]
+          // );
 
-          // Conversion::query()
-          //   ->where('campaign_id', $item['campaign_id'])
-          //   ->where('order_code', $item['order_code'])
-          //   ->where('product_code', $item['product_code'])
-          //   ->update([
-          //     'unit_price' => $item['unit_price'],
-          //     'commission_pub' => $item['commission_pub'],
-          //     'commission_sys' => $item['commission_sys'],
-          //     'comment' => $item['comment'],
-          //     'updated_at' => Carbon::now()
-          //   ]);
+          Conversion::query()
+            ->where('campaign_id', $item['campaign_id'])
+            ->where('order_code', $item['order_code'])
+            ->where('product_code', $item['product_code'])
+            ->update([
+              'unit_price' => $item['unit_price'],
+              'commission_pub' => $item['commission_pub'],
+              'commission_sys' => $item['commission_sys'],
+              'comment' => $item['comment'],
+              'updated_at' => Carbon::now()
+            ]);
         }
 
-        Conversion::insert($insertData);
+        // Conversion::insert($insertData);
 
         dd('done!');
       } catch (\Exception $e) {
@@ -252,39 +252,32 @@ class UpdateOrderJob implements ShouldQueue
   public static function getTripcomUpdateData($sheet, $mid)
   {
     $upsertData = [];
-    $pubRate = 0.7;
-    $sysRate = 0.3;
+    $pubRate = 0.85;
+    $sysRate = 0.15;
 
     foreach ($sheet as $key => $row) {
-      // if ($row['commission_date'] != '2025-11') {
-      //   continue;
+      // $subid = $row['tripsub1'];
+
+      // $clickData = Click::where('code', $subid)->first();
+
+      // if (empty($clickData)) {
+      //   $subid = '1152fd54f6c4da01aefe879b2477642a83b2ab12';
+      //   $clickData = Click::where('code', $subid)->first();
       // }
 
-      $subid = $row['tripsub1'];
-      // $subid = 'd1106aded1763c2a2c67170857227d1613b620a8';
+      // $userId = $clickData->linkHistory->user_id;
+      // $clickId = $clickData->id;
+      // $campaginId = $clickData->linkHistory->campaign_id;
 
-      $clickData = Click::where('code', $subid)->first();
+      // if ($campaginId == 31) {
+      //   $pubRate = 0.8;
+      //   $sysRate = 0.2;
+      // }
 
-      if (empty($clickData)) {
-        $subid = '1152fd54f6c4da01aefe879b2477642a83b2ab12';
-        $clickData = Click::where('code', $subid)->first();
-      }
-
-      $userId = $clickData->linkHistory->user_id;
-      $clickId = $clickData->id;
-      $campaginId = $clickData->linkHistory->campaign_id;
-
-      dd($campaginId);
-
-      if ($campaginId == 31) {
-        $pubRate = 0.8;
-        $sysRate = 0.2;
-      }
-
-      $arrayKey = 'update';
+      $subOrderCode = '';
 
       $time = Carbon::parse(trim($row['date_gmt8']));
-      $orderCode = trim($row['booking_id']);
+      
       $productCode = $row['site_id'];
       $quantity = 1;
 
@@ -295,16 +288,44 @@ class UpdateOrderJob implements ShouldQueue
       $sumCom = (self::convertUSD(trim($row['commission_amount']))) / self::VAT_RATE;
 
       if ($sumCom < 0) {
-        $arrayKey = 'insert';
+        dd('check');
+        // $subOrderCode = '_refunded';
       }
+
+      $orderCode = trim($row['booking_id']) . $subOrderCode;
 
       $commissionPub = $sumCom * self::USD_RATE * $pubRate;
       $commissionSys = $sumCom * self::USD_RATE * $sysRate;
       $status = 'Pending';
+      if (trim($row['booking_status']) == 'Successful') {
+        $status = 'Approved';
+      } elseif (trim($row['booking_status']) == 'Canceled') {
+        $status = 'Cancelled';
+        $sales = abs($sales);
+        $commissionPub = abs($commissionPub);
+        $commissionSys = abs($commissionSys);
+      }
 
-      $upsertData[$arrayKey][] = [
-        'code' => sha1(time() + $key),
-        'order_code' => $orderCode . ($arrayKey == 'insert' ? '_refunded' : ''),
+      // $upsertData[$arrayKey][] = [
+      //   'code' => sha1(time() + $key),
+      //   'order_code' => $orderCode . ($arrayKey == 'insert' ? '_refunded' : ''),
+      //   'order_time' => $time,
+      //   'unit_price' => $sales,
+      //   'quantity' => $quantity,
+      //   'commission_pub' => $commissionPub,
+      //   'commission_sys' => $commissionSys,
+      //   'status' => $status,
+      //   'product_code' => $productCode,
+      //   'product_name' => $productName,
+      //   'campaign_id' => $campaginId,
+      //   'click_id' => $clickId,
+      //   'user_id' => $userId,
+      //   'created_at' => Carbon::now(),
+      //   'updated_at' => Carbon::now(),
+      //   'comment' => 'payment 202603-1'
+      // ];
+      $update[] = [
+        'order_code' => $orderCode,
         'order_time' => $time,
         'unit_price' => $sales,
         'quantity' => $quantity,
@@ -313,13 +334,11 @@ class UpdateOrderJob implements ShouldQueue
         'status' => $status,
         'product_code' => $productCode,
         'product_name' => $productName,
-        'campaign_id' => $campaginId,
-        'click_id' => $clickId,
-        'user_id' => $userId,
-        'created_at' => Carbon::now(),
         'updated_at' => Carbon::now(),
-        'comment' => 'payment 202603-1'
+        // 'comment' => 'payment 202603-1'
       ];
+
+      dd($update);
     }
 
     return $upsertData;
