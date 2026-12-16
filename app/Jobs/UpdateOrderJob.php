@@ -57,9 +57,9 @@ class UpdateOrderJob implements ShouldQueue
         $insertData = [];
         $updateData = self::getKlookUpdateData($sheet, $mid, $ads);
       } else if ($mid == 'tripcom') {
-        $data = self::getTripcomUpdateData($sheet, $mid);
-        $insertData = $data['insert'] ?? [];
-        $updateData = $data['update'] ?? [];
+        $updateData = self::getTripcomUpdateData($sheet, $mid);
+        // $insertData = $data['insert'] ?? [];
+        // $updateData = $data['update'] ?? [];
       } else if ($mid == 'tripcomnetwork' || $mid == 'traveloka') {
         $data = self::getInvolveUpdateData($sheet);
         $insertData = $data['insert'] ?? [];
