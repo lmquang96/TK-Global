@@ -110,9 +110,9 @@ class UploadOrderJob implements ShouldQueue
         foreach ($chunks as $batch) {
           Conversion::insertOrIgnore($batch);
 
-          foreach ($batch as $item) {
-            $this->callUserPostback($item, $cidInfo);
-          }
+          // foreach ($batch as $item) {
+          //   $this->callUserPostback($item, $cidInfo);
+          // }
         }
 
         foreach ($updateData as $item) {
@@ -123,6 +123,9 @@ class UploadOrderJob implements ShouldQueue
             ->where('product_code', $item['product_code'])
             ->update([
               'status' => $item['status'],
+              'commission_pub' => $item['commission_pub'],
+              'commission_sys' => $item['commission_sys'],
+              'unit_price' => $item['unit_price'],
               'updated_at' => Carbon::now()
             ]);
         }
@@ -203,7 +206,8 @@ class UploadOrderJob implements ShouldQueue
       $commissionSys = $sumCom * $sysRate;
       $status = 'Pending';
       if (trim($row['booking_status']) == 'Successful') {
-        // $status = 'Approved';
+        $dataKey = 'update';
+        $status = 'Approved';
       } elseif (trim($row['booking_status']) == 'Canceled') {
         $dataKey = 'update';
         $status = 'Cancelled';

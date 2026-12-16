@@ -281,11 +281,12 @@ class UpdateOrderJob implements ShouldQueue
       $productCode = $row['site_id'];
       $quantity = 1;
 
-      $originalSales = self::convertUSD(trim($row['amount']));
+      $originalSales = floatval(trim($row['amount']));
 
       $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
       $productName = trim($row['prod_sub_type']);
-      $sumCom = (self::convertUSD(trim($row['commission_amount']))) / self::VAT_RATE;
+      // $sumCom = (self::convertUSD(trim($row['commission_amount']))) / self::VAT_RATE;
+      $sumCom = self::tripcomComissionRate($productType, $departureCountry, $arrivalCountry, $sales);
 
       if ($sumCom < 0) {
         dd('check');
@@ -534,5 +535,52 @@ class UpdateOrderJob implements ShouldQueue
         ]);
     }
     dd('done');
+  }
+
+  public function tripcomComissionRate($type, $from, $to, $sales)
+  {
+    $rate = 0;
+
+    switch ($type) {
+      case 'Hotels':
+        // $rate = 5 / 100;
+        $rate = 7 / 100;
+        break;
+
+      case 'Trains':
+        $rate = 2 / 100;
+        break;
+
+      case 'Flights':
+        $rate = 0.8 / 100;
+
+        if ($from == 'China' && $to == 'China') {
+          $rate = 1;
+          $sales = 0.6 * self::USD_RATE;
+        }
+        break;
+
+      case 'Flight + Hotel':
+        $rate = 2.5 / 100;
+        break;
+
+      case 'Tours & Tickets':
+        $rate = 4 / 100;
+        break;
+
+      case 'Airport Transfers':
+        $rate = 5 / 100;
+        break;
+
+      case 'Car Rentals':
+        $rate = 5 / 100;
+        break;
+
+      default:
+        # code...
+        break;
+    }
+
+    return $sales * $rate;
   }
 }
