@@ -97,6 +97,8 @@ class UpdateOrderJob implements ShouldQueue
           //   ]
           // );
 
+          dd($item['campaign_id'], $item['order_code'], $item['product_code'], $item['status']);
+
           Conversion::query()
             ->where('campaign_id', $item['campaign_id'])
             ->where('order_code', $item['order_code'])
