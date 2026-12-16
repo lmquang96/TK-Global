@@ -256,7 +256,7 @@ class UpdateOrderJob implements ShouldQueue
     $sysRate = 0.15;
 
     foreach ($sheet as $key => $row) {
-      dd($row);
+      dd($row['booking_amount']);
       // $subid = $row['tripsub1'];
 
       // $clickData = Click::where('code', $subid)->first();
