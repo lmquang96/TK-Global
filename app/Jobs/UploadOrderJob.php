@@ -132,7 +132,6 @@ class UploadOrderJob implements ShouldQueue
           Carbon::now()->subDays(120)->format('Y-m-d'),
           Carbon::now()->format('Y-m-d')
         );
-        dd('done!');
       } catch (\Exception $e) {
         \Log::error("--------------");
         \Log::error($e->getMessage());
@@ -149,7 +148,7 @@ class UploadOrderJob implements ShouldQueue
     $cidInfo = [];
 
     foreach ($sheet as $key => $row) {
-      if ($key == 0 || $key == 1 || $key == 2) continue;
+      // if ($key == 0 || $key == 1 || $key == 2) continue;
       $subid = $row['tripsub1'];
       // $subid = 'd1106aded1763c2a2c67170857227d1613b620a8';
 
