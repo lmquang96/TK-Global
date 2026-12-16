@@ -98,7 +98,7 @@ class UpdateOrderJob implements ShouldQueue
           // );
 
           Conversion::query()
-            // ->where('campaign_id', $item['campaign_id'])
+            ->where('campaign_id', $item['campaign_id'])
             ->where('order_code', $item['order_code'])
             ->where('product_code', $item['product_code'])
             ->update([
@@ -330,6 +330,7 @@ class UpdateOrderJob implements ShouldQueue
         // 'quantity' => $quantity,
         // 'commission_pub' => $commissionPub,
         // 'commission_sys' => $commissionSys,
+        'campaign_id' => 2,
         'status' => $status,
         'product_code' => $productCode,
         // 'product_name' => $productName,
