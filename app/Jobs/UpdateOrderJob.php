@@ -535,7 +535,7 @@ class UpdateOrderJob implements ShouldQueue
         'user_id' => $userId,
         'created_at' => Carbon::now(),
         'updated_at' => Carbon::now(),
-        'comment' => 'payment 202612-1'
+        'comment' => 'payment 202612-2'
       ];
     }
 
