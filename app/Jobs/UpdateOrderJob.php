@@ -353,6 +353,7 @@ class UpdateOrderJob implements ShouldQueue
     $sysRate = 0.2;
 
     foreach ($sheet as $key => $row) {
+      dd($row);
       $subOrderCode = '';
 
       $time = Carbon::parse(trim($row['crtdt']))->addHours(7);
