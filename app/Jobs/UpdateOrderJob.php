@@ -383,8 +383,6 @@ class UpdateOrderJob implements ShouldQueue
         'updated_at' => Carbon::now(),
         // 'comment' => 'payment 202603-1'
       ];
-
-      dd($update);
     }
 
     return $update;
