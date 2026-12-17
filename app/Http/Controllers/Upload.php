@@ -120,8 +120,6 @@ class Upload extends Controller
     $file = $request->file('file');
 
     $data = Excel::toArray(new TransitionImport(), $file);
-    
-    dd($data);
 
     try {
       UpdateOrderJob::dispatch($mid, $data)->onConnection('sync');
