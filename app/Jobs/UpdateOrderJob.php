@@ -112,7 +112,7 @@ class UpdateOrderJob implements ShouldQueue
             ]);
         }
 
-        // Conversion::insert($insertData);
+        Conversion::insert($insertData);
 
         dd('done!');
       } catch (\Exception $e) {
@@ -537,8 +537,6 @@ class UpdateOrderJob implements ShouldQueue
         'updated_at' => Carbon::now(),
         'comment' => 'payment 202612-1'
       ];
-
-      dd($upsertData);
     }
 
     return $upsertData;
