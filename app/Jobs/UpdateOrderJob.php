@@ -60,6 +60,8 @@ class UpdateOrderJob implements ShouldQueue
         $updateData = self::getTripcomUpdateData($sheet, $mid);
         // $insertData = $data['insert'] ?? [];
         // $updateData = $data['update'] ?? [];
+      } else if ($mid == 'kkday') {
+        $updateData = self::getKKdayUpdateData($sheet, $mid);
       } else if ($mid == 'tripcomnetwork' || $mid == 'traveloka') {
         $data = self::getInvolveUpdateData($sheet);
         $insertData = $data['insert'] ?? [];
@@ -339,6 +341,50 @@ class UpdateOrderJob implements ShouldQueue
         'updated_at' => Carbon::now(),
         // 'comment' => 'payment 202603-1'
       ];
+    }
+
+    return $update;
+  }
+
+  public static function getKKdayUpdateData($sheet, $mid)
+  {
+    $upsertData = [];
+    $pubRate = 0.8;
+    $sysRate = 0.2;
+
+    foreach ($sheet as $key => $row) {
+      $subOrderCode = '';
+
+      $time = Carbon::parse(trim($row['crtdt']))->addHours(7);
+      
+      $productCode = $row['prodoid'];
+
+      $originalSales = floatval(str_replace(",", ".", trim($row['pricetotal'])));
+
+      if ($originalSales < 0) {
+        dd('check');
+      }
+
+      $orderCode = trim($row['ordermid']);
+
+      $status = 'Pending';
+      if (trim($row['orderstatus']) == 'BACK') {
+        $status = 'Approved';
+      } elseif (trim($row['orderstatus']) == 'CX') {
+        $status = 'Cancelled';
+      }
+
+      $update[] = [
+        'order_code' => $orderCode,
+        'order_time' => $time,
+        'campaign_id' => 16,
+        'status' => $status,
+        'product_code' => $productCode,
+        'updated_at' => Carbon::now(),
+        // 'comment' => 'payment 202603-1'
+      ];
+
+      dd($update);
     }
 
     return $update;
