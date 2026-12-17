@@ -80,36 +80,36 @@ class UpdateOrderJob implements ShouldQueue
 
       try {
         foreach ($updateData as $item) {
-          // Conversion::upsert(
-          //   [
-          //     $item
-          //   ],
-          //   [
-          //     'campaign_id',
-          //     'order_code',
-          //     'product_code',
-          //   ],
-          //   [
-          //     'unit_price',
-          //     'quantity',
-          //     'commission_pub',
-          //     'commission_sys',
-          //     'comment',
-          //     'updated_at',
-          //   ]
-          // );
+          Conversion::upsert(
+            [
+              $item
+            ],
+            [
+              'campaign_id',
+              'order_code',
+              'product_code',
+            ],
+            [
+              'unit_price',
+              'quantity',
+              'commission_pub',
+              'commission_sys',
+              'comment',
+              'updated_at',
+            ]
+          );
 
           // dd($item['campaign_id'], $item['order_code'], $item['product_code'], $item['status']);
 
-          Conversion::query()
-            ->where('campaign_id', $item['campaign_id'])
-            ->where('order_code', $item['order_code'])
-            ->where('product_code', $item['product_code'])
-            ->update([
-              'status' => $item['status'],
-              // 'comment' => $item['comment'],
-              'updated_at' => Carbon::now()
-            ]);
+          // Conversion::query()
+          //   ->where('campaign_id', $item['campaign_id'])
+          //   ->where('order_code', $item['order_code'])
+          //   ->where('product_code', $item['product_code'])
+          //   ->update([
+          //     'status' => $item['status'],
+          //     'comment' => $item['comment'],
+          //     'updated_at' => Carbon::now()
+          //   ]);
         }
 
         Conversion::insert($insertData);
