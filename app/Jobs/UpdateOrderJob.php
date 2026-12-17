@@ -473,10 +473,7 @@ class UpdateOrderJob implements ShouldQueue
     $sysRate = 0.3;
 
     foreach ($sheet as $key => $row) {
-      dd($row);
-      // if ($row['commission_date'] != '2025-03' && $row['commission_date'] != '2025-02') {
-      //   continue;
-      // }
+      // dd($row);
       $subid = $row['publisher_reference'];
 
       $clickData = Click::where('code', $subid)->first();
@@ -538,8 +535,10 @@ class UpdateOrderJob implements ShouldQueue
         'user_id' => $userId,
         'created_at' => Carbon::now(),
         'updated_at' => Carbon::now(),
-        'comment' => 'payment 202610-03'
+        'comment' => 'payment 202612-1'
       ];
+
+      dd($upsertData);
     }
 
     return $upsertData;
