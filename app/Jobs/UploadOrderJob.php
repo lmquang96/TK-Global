@@ -206,10 +206,10 @@ class UploadOrderJob implements ShouldQueue
       $commissionSys = $sumCom * $sysRate;
       $status = 'Pending';
       if (trim($row['booking_status']) == 'Successful') {
-        $dataKey = 'update';
+        // $dataKey = 'update';
         $status = 'Approved';
       } elseif (trim($row['booking_status']) == 'Canceled') {
-        $dataKey = 'update';
+        // $dataKey = 'update';
         $status = 'Cancelled';
         $sales = abs($sales);
         $commissionPub = abs($commissionPub);
