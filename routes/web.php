@@ -47,7 +47,7 @@ Route::prefix('/common')->group(function () {
 });
 
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'switch.user'])->group(function () {
   Route::post('/logout', [AuthMain::class, 'logout'])->name('logout');
   Route::get('/', [Analytics::class, 'index'])->name('dashboard');
   Route::get('/data-chart', [Analytics::class, 'getDataChart'])->name('get-data-chart');

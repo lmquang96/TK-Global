@@ -4,6 +4,7 @@ namespace App\Services\Analytic;
 
 use App\Models\Click;
 use App\Models\Conversion;
+use App\Models\ClickSummary;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Carbon\Carbon;
@@ -57,11 +58,11 @@ class StatisticsService
 
     $totalConversion = $query->count();
 
-    $clickCount = Click::query()
-      ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
-      ->whereBetween('clicks.created_at', [$sDate . ' 00:00:00', $eDate . ' 23:59:59'])
+    $clickCount = ClickSummary::query()
+      // ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
+      ->whereBetween('click_summaries.date', [$sDate . ' 00:00:00', $eDate . ' 23:59:59'])
       ->where('user_id', $userId)
-      ->selectRaw('count(*) cnt')
+      ->selectRaw('sum(total_clicks) cnt')
       ->pluck('cnt')->first();
 
     return [
@@ -113,11 +114,11 @@ class StatisticsService
       $eDate = $request->eDate;
     }
 
-    $query = Click::query()
-      ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
-      ->whereBetween('clicks.created_at', [$sDate . ' 00:00:00', $eDate . ' 23:59:59'])
+    $query = ClickSummary::query()
+      // ->join('link_histories', 'link_histories.id', '=', 'clicks.link_history_id')
+      ->whereBetween('click_summaries.date', [$sDate . ' 00:00:00', $eDate . ' 23:59:59'])
       ->where('user_id', $userId)
-      ->selectRaw("DATE_FORMAT(clicks.created_at, '%Y-%m-%d') as time, count(clicks.id) as cnt")
+      ->selectRaw("DATE_FORMAT(click_summaries.date, '%Y-%m-%d') as time, sum(click_summaries.total_clicks) as cnt")
       ->groupBy('time')
       ->pluck('cnt', 'time');
 

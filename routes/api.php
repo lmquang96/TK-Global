@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Upload;
 use App\Http\Controllers\Postback;
 use App\Http\Controllers\api\Common;
@@ -61,3 +62,25 @@ Route::get('debug-postback', function (Request $request, ScanConversionsService 
   $id = data_get($request->all(), 'id');
   $scan->scan($id);
 });
+
+if (app()->environment('local')) {
+
+    Route::match(
+        ['get', 'post'],
+        '/test/postback/{status}',
+        function (Request $request, int $status) {
+
+            Log::info('Test postback received', [
+                'method' => $request->method(),
+                'query' => $request->query(),
+                'body' => $request->all(),
+            ]);
+
+            return response()->json([
+                'success' => $status >= 200
+                    && $status < 300,
+                'message' => 'Test postback response',
+            ], $status);
+        }
+    )->where('status', '200|400|404|429|500|503');
+}

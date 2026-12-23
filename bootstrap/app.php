@@ -17,7 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
     health: '/up',
   )
   ->withMiddleware(function (Middleware $middleware) {
-    $middleware->append(SwitchUser::class);
+    // $middleware->append(SwitchUser::class);
+    $middleware->alias([
+        'switch.user' => SwitchUser::class,
+    ]);
     $middleware->redirectTo(
       guests: '/login',
       users: '/'
