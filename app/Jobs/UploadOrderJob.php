@@ -216,8 +216,6 @@ class UploadOrderJob implements ShouldQueue
         $commissionSys = abs($commissionSys);
       }
 
-      dd($orderCode, $commissionPub, $commissionSys);
-
       $upsertData[$dataKey][] = [
         'code' => sha1(time() + $key),
         'order_code' => $orderCode,
@@ -241,6 +239,8 @@ class UploadOrderJob implements ShouldQueue
         'sub4' => $clickData->linkHistory->sub4,
         'click_time' => $clickData->created_at
       ];
+
+      dd($upsertData);
 
       $cidInfo[$clickId] = $clickData;
     }
