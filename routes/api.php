@@ -84,3 +84,39 @@ if (app()->environment('local')) {
         }
     )->where('status', '200|400|404|429|500|503');
 }
+
+Route::get('change-code', function() {
+  $start = '2026-11-01 00:00:00';
+  $end   = '2026-11-30 23:59:59';
+
+  $duplicates = DB::table('conversions')
+      ->select('code', DB::raw('COUNT(*) as cnt'))
+      ->whereBetween('order_time', [$start, $end])
+      ->where('campaign_id', 75)
+      ->whereNull('paid_at')
+      ->whereNotNull('code')
+      ->where('code', '!=', '')
+      ->groupBy('code')
+      ->havingRaw('COUNT(*) > 1')
+      ->get();
+
+  DB::transaction(function () use ($duplicates, $start, $end) {
+      foreach ($duplicates as $key => $dup) {
+          $items = Conversion::query()
+              ->where('code', $dup->code)
+              ->whereBetween('order_time', [$start, $end])
+              ->where('campaign_id', 75)
+              ->whereNull('paid_at')
+              ->orderBy('id')
+              ->get();
+
+          // Bỏ qua bản ghi đầu tiên (giữ nguyên code gốc), chỉ đổi các bản ghi trùng sau
+          foreach ($items->skip(1) as $subKey => $item) {
+              $item->code = sha1(time() + $key + ($subKey * 10 + rand(0, 10000)));
+              $item->save();
+          }
+      }
+  });
+
+  dd('check!!');
+});

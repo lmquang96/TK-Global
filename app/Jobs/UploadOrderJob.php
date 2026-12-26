@@ -875,11 +875,11 @@ class UploadOrderJob implements ShouldQueue
     $finalSale = $sale;
     switch ($type) {
       case 'Hotels':
-        $finalSale = $sale * 5 / 7;
+        // $finalSale = $sale * 5 / 7;
         break;
 
       case 'Flights':
-        $finalSale = $sale * 5 / 8;
+        // $finalSale = $sale * 5 / 8;
 
         if ($from == 'China' && $to == 'China') {
           $finalSale = 0.6;
