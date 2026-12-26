@@ -110,9 +110,9 @@ class UploadOrderJob implements ShouldQueue
         foreach ($chunks as $batch) {
           Conversion::insertOrIgnore($batch);
 
-          foreach ($batch as $item) {
-            $this->callUserPostback($item, $cidInfo);
-          }
+          // foreach ($batch as $item) {
+          //   $this->callUserPostback($item, $cidInfo);
+          // }
         }
 
         foreach ($updateData as $item) {
@@ -200,6 +200,8 @@ class UploadOrderJob implements ShouldQueue
       // $productName = self::getTripcomProductName($productType, $fromInfo, $toInfo);
 
       $productName = $productType;
+
+      dd($pubRate, $sysRate);
 
       $sumCom = self::tripcomComissionRate($productType, $departureCountry, $arrivalCountry, $sales);
       $commissionPub = $sumCom * $pubRate;
