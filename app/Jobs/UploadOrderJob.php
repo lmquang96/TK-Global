@@ -201,8 +201,6 @@ class UploadOrderJob implements ShouldQueue
 
       $productName = $productType;
 
-      dd($pubRate, $sysRate);
-
       $sumCom = self::tripcomComissionRate($productType, $departureCountry, $arrivalCountry, $sales);
       $commissionPub = $sumCom * $pubRate;
       $commissionSys = $sumCom * $sysRate;
@@ -217,6 +215,8 @@ class UploadOrderJob implements ShouldQueue
         $commissionPub = abs($commissionPub);
         $commissionSys = abs($commissionSys);
       }
+
+      dd($orderCode, $commissionPub, $commissionSys);
 
       $upsertData[$dataKey][] = [
         'code' => sha1(time() + $key),
