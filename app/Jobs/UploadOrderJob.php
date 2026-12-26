@@ -240,8 +240,6 @@ class UploadOrderJob implements ShouldQueue
         'click_time' => $clickData->created_at
       ];
 
-      dd($upsertData);
-
       $cidInfo[$clickId] = $clickData;
     }
 
