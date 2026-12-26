@@ -166,10 +166,10 @@ class UploadOrderJob implements ShouldQueue
       $clickId = $clickData->id;
       $campaginId = $clickData->linkHistory->campaign_id;
 
-      if ($campaginId == 31) {
-        $pubRate = 0.8;
-        $sysRate = 0.2;
-      }
+      // if ($campaginId == 31) {
+      //   $pubRate = 0.8;
+      //   $sysRate = 0.2;
+      // }
 
       $dataKey = 'insert';
       $time = Carbon::parse(trim($row['date_gmt8']))->subHour();
