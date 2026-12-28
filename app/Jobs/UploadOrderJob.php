@@ -21,7 +21,7 @@ class UploadOrderJob implements ShouldQueue
   protected string $mid;
   protected array $data;
 
-  const USD_RATE = 22500;
+  const USD_RATE = 23500;
   const KLOOK_ID = 1;
   const VAT_RATE = 1.1;
 
@@ -489,7 +489,7 @@ class UploadOrderJob implements ShouldQueue
         break;
 
       case 'USD':
-        $rate = 22500;
+        $rate = 23500;
         break;
 
       case 'CAD':
