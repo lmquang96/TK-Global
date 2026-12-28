@@ -187,6 +187,10 @@ class UploadOrderJob implements ShouldQueue
       // $originalSales = floatval(str_replace(",", ".", substr(trim($row['amount']), 1)));
       $originalSales = floatval(str_replace(",", ".", trim($row['amount'])));
 
+      if ($orderCode == '1653720044481651') {
+        dd($row['amount'], $originalSales);
+      }
+
       $originalSales = $this->setCustomTripcomSale($originalSales, $productType, $departureCountry, $arrivalCountry);
 
       $accountType = Profile::where('user_id', $userId)->pluck('account_type')->first();
@@ -242,6 +246,8 @@ class UploadOrderJob implements ShouldQueue
 
       $cidInfo[$clickId] = $clickData;
     }
+
+    dd('!!!');
 
     $upsertData['cidInfo'] = $cidInfo;
 
