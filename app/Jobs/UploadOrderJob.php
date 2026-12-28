@@ -185,7 +185,7 @@ class UploadOrderJob implements ShouldQueue
       $fromInfo = $departureCity . ", " . $departureCountry;
       $toInfo = $arrivalCity . ", " . $arrivalCountry;
       // $originalSales = floatval(str_replace(",", ".", substr(trim($row['amount']), 1)));
-      $originalSales = floatval(str_replace(",", ".", trim($row['amount'])));
+      $originalSales = floatval(str_replace(",", "", trim($row['amount'])));
 
       if ($orderCode == '1653720044481651') {
         dd($row['amount'], $originalSales);
