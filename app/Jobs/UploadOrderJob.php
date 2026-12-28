@@ -108,14 +108,14 @@ class UploadOrderJob implements ShouldQueue
 
       try {
         foreach ($chunks as $batch) {
-          // Conversion::insertOrIgnore($batch);
+          Conversion::insertOrIgnore($batch);
 
-          // foreach ($batch as $item) {
-          //   $this->callUserPostback($item, $cidInfo);
-          // }
+          foreach ($batch as $item) {
+            $this->callUserPostback($item, $cidInfo);
+          }
         }
 
-        foreach ($upsertData as $item) {
+        foreach ($updateData as $item) {
           Conversion::query()
             ->where('campaign_id', $item['campaign_id'])
             ->where('order_time', $item['order_time'])
