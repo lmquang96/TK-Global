@@ -104,8 +104,6 @@ class UploadOrderJob implements ShouldQueue
         $upsertData = $upsertData['insert'];
       }
 
-      dd($updateData);
-
       $chunks = array_chunk($upsertData, 500);
 
       try {
@@ -128,6 +126,7 @@ class UploadOrderJob implements ShouldQueue
               'commission_pub' => $item['commission_pub'],
               'commission_sys' => $item['commission_sys'],
               'unit_price' => $item['unit_price'],
+              'comment' => $item['comment'],
               'updated_at' => Carbon::now()
             ]);
         }
