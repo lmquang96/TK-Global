@@ -116,14 +116,9 @@ class UploadOrderJob implements ShouldQueue
         }
 
         foreach ($updateData as $item) {
-          dd(Conversion::query()
-            ->where('campaign_id', $item['campaign_id'])
-            ->whereBetween('order_time', [$item['order_time'], $item['order_time']->copy()->addDays(1)])
-            ->where('order_code', $item['order_code'])
-            ->where('product_code', $item['product_code'])->first());
           Conversion::query()
             ->where('campaign_id', $item['campaign_id'])
-            ->where('order_time', $item['order_time'])
+            ->whereBetween('order_time', [$item['order_time'], $item['order_time']->copy()->addDays(1)])
             ->where('order_code', $item['order_code'])
             ->where('product_code', $item['product_code'])
             ->update([
