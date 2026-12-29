@@ -104,6 +104,8 @@ class UploadOrderJob implements ShouldQueue
         $upsertData = $upsertData['insert'];
       }
 
+      dd($updateData);
+
       $chunks = array_chunk($upsertData, 500);
 
       try {
@@ -722,6 +724,7 @@ class UploadOrderJob implements ShouldQueue
       $status = 'Pending';
       if (trim($row['item_status']) == 'approved') {
         $status = 'Approved';
+        $dataKey = 'update';
       } elseif (trim($row['item_status']) == 'rejected') {
         $dataKey = 'update';
         $status = 'Cancelled';
