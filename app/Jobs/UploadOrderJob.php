@@ -96,7 +96,7 @@ class UploadOrderJob implements ShouldQueue
         $upsertData = self::getPartnerizeUpsertData($sheet, $mid);
 
         $updateData = $upsertData['update'] ?? [];
-        $upsertData = $upsertData['insert'];
+        $upsertData = $upsertData['insert'] ?? [];
       } elseif ($mid == 'getyourguide') {
         $upsertData = self::getGetyourguideUpsertData($sheet);
 
