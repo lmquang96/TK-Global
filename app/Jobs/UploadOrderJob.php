@@ -713,7 +713,7 @@ class UploadOrderJob implements ShouldQueue
       $productCode = $row['conversion_item_id'];
       $quantity = $row['quantity'] ?? 1;
 
-      $originalSales = floatval($row['item_value'] ?? $row['item_value'] : $row['value']);
+      $originalSales = floatval($row['item_value'] ? $row['item_value'] : $row['value']);
 
       $sales = ($originalSales * self::USD_RATE) / self::VAT_RATE;
       $productName = trim($row['category']);
