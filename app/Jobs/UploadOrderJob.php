@@ -126,7 +126,7 @@ class UploadOrderJob implements ShouldQueue
               'commission_pub' => $item['commission_pub'],
               'commission_sys' => $item['commission_sys'],
               'unit_price' => $item['unit_price'],
-              'comment' => 'payment 202612-1',
+              'comment' => 'payment 202612-2',
               'updated_at' => Carbon::now()
             ]);
         }
