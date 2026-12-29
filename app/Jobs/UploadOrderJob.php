@@ -711,7 +711,7 @@ class UploadOrderJob implements ShouldQueue
       $time = Carbon::parse(trim($row['conversion_date_time']));
       $orderCode = $row['conversion_id'];
       $productCode = $row['conversion_item_id'];
-      $quantity = $row['quantity'];
+      $quantity = $row['quantity'] ?? 1;
 
       $originalSales = floatval($row['item_value']);
 
