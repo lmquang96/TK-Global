@@ -120,3 +120,18 @@ Route::get('change-code', function() {
 
   dd('check!!');
 });
+
+if (app()->environment('local')) {
+
+    Route::match(
+        ['get', 'post'],
+        '/test/postback/retry-after',
+        function () {
+            return response()->json([
+                'success' => false,
+                'message' => 'Too many requests',
+            ], 429)->header('Retry-After', '300');
+        }
+    );
+
+}
